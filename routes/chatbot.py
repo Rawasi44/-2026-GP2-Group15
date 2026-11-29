@@ -45,7 +45,8 @@ def send_message():
 
     # Only the id is kept in the session, never the conversation content.
     session["chat_conversation_id"] = result["conversation_id"]
-
+    session["chat_pending_preferences"] = result.get("pending_preferences")
+    session["chat_pending_favorite"] = result.get("pending_favorite")
     return jsonify(result)
 
 
@@ -66,20 +67,21 @@ def confirm_preferences():
     by editing the request.
     """
     conversation_id = session.get("chat_conversation_id")
-    pending = chatbot_service.get_pending_preferences(conversation_id) if conversation_id else None
+    pending = session.get("chat_pending_preferences")
 
     if not pending:
         return jsonify({"saved": [], "reason": "nothing_pending"}), 400
 
     saved = save_preferences(current_user.user_id, pending, source="chatbot_explicit")
     chatbot_service.clear_pending_preferences(conversation_id)
-
+    session.pop("chat_pending_preferences", None)
     return jsonify({"saved": saved})
 
 
 @chatbot_bp.route("/preferences/decline", methods=["POST"])
 @login_required
 def decline_preferences():
+    session.pop("chat_pending_preferences", None)   
     conversation_id = session.get("chat_conversation_id")
     if conversation_id:
         chatbot_service.clear_pending_preferences(conversation_id)
@@ -112,8 +114,7 @@ def confirm_favorite():
     conversation turn that proposed it).
     """
     conversation_id = session.get("chat_conversation_id")
-    pending = chatbot_service.get_pending_favorite(conversation_id) if conversation_id else None
-
+    pending = session.get("chat_pending_favorite")
     if not pending:
         return jsonify({"saved": False, "reason": "nothing_pending"}), 400
 
@@ -122,6 +123,7 @@ def confirm_favorite():
 
     if event is None or not event.is_active:
         chatbot_service.clear_pending_favorite(conversation_id)
+        session.pop("chat_pending_favorite", None)
         return jsonify({"saved": False, "reason": "event_unavailable"}), 400
 
     existing = Favorite.query.filter_by(user_id=current_user.user_id, event_id=event_id).first()
@@ -130,12 +132,14 @@ def confirm_favorite():
         db.session.commit()
 
     chatbot_service.clear_pending_favorite(conversation_id)
+    session.pop("chat_pending_favorite", None)
     return jsonify({"saved": True, "event_id": event_id, "title": event.title})
 
 
 @chatbot_bp.route("/favorites/decline", methods=["POST"])
 @login_required
 def decline_favorite():
+    session.pop("chat_pending_favorite", None)
     conversation_id = session.get("chat_conversation_id")
     if conversation_id:
         chatbot_service.clear_pending_favorite(conversation_id)
