@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Verify Your Email | AFAQ{% endblock %}
+{% block title %}Reset Password | AFAQ{% endblock %}
 
 {% block content %}
 
@@ -24,12 +24,12 @@
   <div class="login-card">
 
     <h2 class="login-title">
-      Verify Your Email
+      Reset Password
     </h2>
 
     <p class="auth-note">
-      Enter the 4-digit code we sent to your email
-      to activate your AFAQ account.
+      Enter the 4-digit code sent to your email
+      and choose a new password.
     </p>
 
 
@@ -95,7 +95,7 @@
 
     <form
       method="POST"
-      action="{{ url_for('auth.verify_signup_code') }}"
+      action="{{ url_for('auth.verify_reset_password_code') }}"
     >
 
       <input
@@ -109,30 +109,41 @@
         required
       >
 
+      <input
+        type="password"
+        name="new_password"
+        class="login-input"
+        placeholder="New Password"
+        required
+     >
+
+      <input
+        type="password"
+        name="confirm_password"
+        class="login-input"
+        placeholder="Confirm New Password"
+        required
+     >
+
       <button
         type="submit"
         class="login-btn-main"
-      >
-        Verify Email
-      </button>
-
+     >
+       Reset Password
+     </button>
     </form>
 
-
-    <form
-      method="POST"
-      action="{{ url_for('auth.resend_signup_code') }}"
-      class="resend-form"
-    >
-
-      <button
-        type="submit"
+     <div style="text-align: center; margin-top: 20px; margin-bottom: 15px;">
+      <a
+        href="{{ url_for('auth.forgot_password') }}"
         class="resend-btn"
-      >
-        Resend Code
-      </button>
-
-    </form>
+        style="display: inline-block; margin: 0;"
+     >
+        Request a New Code
+     </a>
+   </div>
+     
+    
 
 
     <p class="signup-question">
