@@ -439,8 +439,10 @@
     })();
   </script>
 
-  {% include "_chatbot_widget.html" %}
-  <script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>
+    {% if not (current_user.is_authenticated and current_user.role == 'admin') %}
+    {% include "_chatbot_widget.html" %}
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}" defer></script>
+  {% endif %}
   <script src="{{ url_for('static', filename='js/favorites.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/flash.js') }}" defer></script>
   {% block extra_scripts %}{% endblock %}
