@@ -11,7 +11,7 @@ class Config:
     )
 
     SQLALCHEMY_DATABASE_URI = (
-        "mysql+pymysql://root:root@localhost:3306/afaq_db"
+        os.getenv("DATABASE_URL", "mysql+pymysql://root:root@localhost:3306/afaq_db")
     )
 
     SQLALCHEMY_TRACK_MODIFICATIONS = False
