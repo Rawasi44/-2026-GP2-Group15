@@ -23,7 +23,8 @@
 > 🎓 Developed as the graduation project (**IT 497, Group 15**) at the Department of Information Technology, College of Computer and Information Sciences, **King Saud University**, using the **Scrum** framework.
 
 🔗 **Try it live:** [https://afaq-rawasi.pythonanywhere.com/](https://afaq-rawasi.pythonanywhere.com/)
-🔗 **GitHub Repository:** https://github.com/Rawasi44/-2026-GP2-Group15
+
+🔗 **GitHub Repository:** https://github.com/Rawasi44/-2026-GP2-Group15/
 ---
 
 ## 🚀 Features
