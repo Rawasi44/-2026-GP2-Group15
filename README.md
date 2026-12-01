@@ -164,9 +164,9 @@ Hosted version: https://afaq-rawasi.pythonanywhere.com/
 
 ## 📚 Documentation
 
-- **User Guide:** `15_AFAQ_UserGuide.pdf`
-- **Admin Guide:** `15_AFAQ_AdminGuide.pdf`
-- **Release-2 Report:** `15_AFAQ_Release-2.pdf`
+- **User Guide:** `Group15_AFAQ_UserGuide.pdf`
+- **Admin Guide:** `Group15_AFAQ_AdminGuide.pdf`
+- **Release-2 Report:** `Group15_AFAQ_Release-2.pdf`
 
 ---
 
