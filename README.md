@@ -5,6 +5,7 @@
 ### Discover, plan, and enjoy events in Riyadh, all in one place.
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-afaq--rawasi.pythonanywhere.com-0a7ea4?style=for-the-badge)](https://afaq-rawasi.pythonanywhere.com/)
+🔗 **GitHub Repository:** https://github.com/Rawasi44/-2026-GP2-Group15
 
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-Backend-000000?logo=flask&logoColor=white)
