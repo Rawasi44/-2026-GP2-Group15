@@ -75,8 +75,10 @@ AFAQ/
 ├── static/                 # CSS, JavaScript, images
 ├── migrations/             # Database migrations
 ├── create_admins.py        # Creates the admin accounts
-├── sync_riyadh_events.py   # Event data synchronization
-└── *.py / *.json           # Data cleaning, image caching, and audit scripts
+├── sync_riyadh_events.py   # Event data synchronization (JSON -> database)
+├── ScrpRiyadiSite_v2.py    # Event data collection script
+├── riyadh_events_v2.json   # Collected event data
+└── scripts/                # One-off data scripts (image caching, audits, link fixes)
 ```
 
 ---
