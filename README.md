@@ -148,6 +148,14 @@ python app.py
 
 Open the local URL displayed in the terminal (usually `http://127.0.0.1:5000`) to access AFAQ.
 
+## 🔑 Test Accounts
+
+Hosted version: https://afaq-rawasi.pythonanywhere.com/
+
+| Role | Email | Password |
+|---|---|---|
+| End user | testuser@afaq.com | AfaqUser#2026 |
+| Admin | testadmin@afaq.com | AfaqAdmin#2026 |
 ---
 
 ## 📚 Documentation
