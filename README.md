@@ -12,7 +12,7 @@
 ![Gemini](https://img.shields.io/badge/Gemini_API-AI_Chatbot-8E75B2?logo=googlegemini&logoColor=white)
 ![Scrum](https://img.shields.io/badge/Process-Scrum-orange)
 
- </div>
+</div>
 
 ---
 
