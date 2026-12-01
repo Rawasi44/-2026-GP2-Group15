@@ -20,14 +20,11 @@ SIGNUP_VERIFY_SESSION_KEYS = (
 
 PASSWORD_MIN_LENGTH = 8
 
-
 def generate_verification_code():
     return str(random.randint(1000, 9999))
 
-
 def code_is_expired(expires_at):
     return not expires_at or time.time() > float(expires_at)
-
 
 def send_verification_code(recipient_email, code, purpose='password reset'):
     message = Message(
@@ -39,7 +36,6 @@ def send_verification_code(recipient_email, code, purpose='password reset'):
             'If you did not request this code, you can safely ignore this email.'
         )
     )
-
     try:
         mail.send(message)
         print(f"EMAIL SENT SUCCESSFULLY TO: {recipient_email}")
@@ -132,6 +128,9 @@ def login():
 @login_required
 def logout():
     logout_user()
+    # The assistant conversation belongs to the account that had it --
+    # don't carry it over to whoever uses this browser next.
+    session.pop('chat_conversation_id', None)
     return redirect(url_for('events.home'))
 
 

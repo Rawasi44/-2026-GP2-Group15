@@ -371,21 +371,7 @@ def _find_visit_slot(
     busy,
     visit_minutes=DEFAULT_SUGGESTED_VISIT_MINUTES,
 ):
-    """
-    Find a possible visit slot of `visit_minutes` length (the event-type-
-    aware estimate from classify_event_duration -- see Phase 5.2).
-
-    event_hours is (start, end), where end may be None when the event
-    only lists a single start time and no official closing time (see
-    parse_event_hours). When end is None, the search window is bounded
-    only by the user's preferred time window and the day itself -- never
-    by an invented event closing time, so an adaptive visit_minutes
-    longer than some old universal default can still be placed.
-
-    A 30-minute buffer is kept between suggested
-    visits to avoid producing an unrealistic schedule.
-    """
-
+   
     event_start, event_end = event_hours
 
     start = max(
@@ -575,9 +561,15 @@ def generate_smart_schedule(
     selected_days,
     preferred_time="any",
     max_per_day=2,
+    exclude_ids=None,
 ):
     """
     Generate personalized Smart Schedule suggestions.
+
+    exclude_ids:
+        event ids to try LAST (used by "Regenerate": the user didn't
+        like the previous suggestions, so other events are offered
+        first; the old ones only fill in if nothing else fits).
 
     This function does NOT save anything to the database.
 
@@ -682,6 +674,13 @@ def generate_smart_schedule(
         )
     ]
 
+    if exclude_ids:
+        avoid = set(exclude_ids)
+        eligible = (
+            [event for event in eligible if event.id not in avoid]
+            + [event for event in eligible if event.id in avoid]
+        )
+
     # Phase 1.1/1.4: "why was this event recommended" -- grounded in
     # the same real signals (ratings/favorites/calendar/explicit
     # preferences/search) already used for the homepage, not a
@@ -751,11 +750,6 @@ def generate_smart_schedule(
             )
 
             if hours is None:
-                # Phase 1.3: do not invent hours when the event's
-                # actual time information is unclear -- but surface it
-                # as a clearly-tentative suggestion instead of silently
-                # dropping a personally relevant event. The user must
-                # confirm the exact time themselves before attending.
                 items.append(
                     {
                         "event": event,
@@ -1015,7 +1009,13 @@ def summarize_schedule_strategy(schedule, preferred_time, max_per_day):
 
     for day in schedule:
         if not day["items"]:
-            day["day_summary"] = None
+            existing_count = day.get("existing_count") or 0
+            day["day_summary"] = (
+                f"Already has {existing_count} event{'s' if existing_count != 1 else ''} "
+                f"saved for this day -- no further matches right now."
+                if existing_count
+                else None
+            )
             continue
 
         day_categories = Counter(
